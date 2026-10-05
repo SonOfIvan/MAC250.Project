@@ -1,0 +1,85 @@
+// Use DBML to define your database structure
+// Docs: https://dbml.dbdiagram.io/docs
+// TEAM 2 - YOUTUBE APP
+// Joel hendriks
+// Juan Lituma
+// Jennifer Peterson
+// Luka Ivanov
+
+Table subscribed {
+  user_id integer [not null, ref: > user.user_id]
+  channel_id integer [not null, ref: > channel.channel_id]
+  created_at timestamp
+}
+
+Table user {
+  user_id integer [primary key]
+  username varchar
+  role varchar
+  created_at timestamp
+}
+Table channel {
+  channel_id integer [primary key]
+  user_id integer [not null, ref: > user.user_id]
+  channel_name varchar
+  description text [note: 'Short description of the channel']
+}
+
+Table post {
+  post_id integer [primary key]
+  title varchar
+  body text [note: 'Content of the post']
+  channel_id integer [not null, ref: > channel.channel_id]
+  status varchar
+  created_at timestamp
+}
+Table video {
+  video_id integer [primary key]
+  title varchar
+  URL varchar
+  channel_id integer  [not null, ref: > channel.channel_id]
+  status varchar
+  created_at timestamp
+}
+
+
+Table video_comment {
+  video_comment_id integer [primary key]
+  title varchar
+  body text [note: 'Content of the post']
+  user_id integer [not null, ref : > user.user_id]
+  video_id integer [ not null,ref : > video.video_id]
+  status varchar
+  created_at timestamp
+}
+
+Table post_comment {
+  post_comment_id integer [primary key]
+  title varchar
+  body text [note: 'Content of the post']
+  user_id integer [not null, ref : > user.user_id]
+  post_id integer [ not null,ref : > post.post_id]
+  status varchar
+  created_at timestamp
+}
+
+
+
+
+Records user(user_id, username, role) {
+  0, 'Alice', 'admin'
+  1, 'Bob', 'moderator'
+  2, 'Candice', 'moderator'
+  3, 'David', 'member'
+}
+
+Records subscribed(user_id, channel_id , created_at) {
+  1, 0, '2026-01-01'
+  3, 2, '2026-02-28'
+}
+
+Records post(post_id, title, channel_id) {
+  0, 'Welcome to the forum!', 0
+  1, 'Guidelines', 1
+  2, 'Hello all!', 3
+}
