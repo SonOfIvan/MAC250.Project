@@ -1,4 +1,4 @@
-DROP DATABASE youtube;
+#DROP DATABASE youtube;
 create database youtube;
 use youtube;
 
@@ -32,9 +32,11 @@ CREATE TABLE `posts` (
 );
 
 CREATE TABLE `videos` (
-  `video_id` integer PRIMARY KEY,
-  `title` varchar(255),
-  `URL` varchar(1000),
+  `video_id`   integer PRIMARY KEY,
+  `view_count` integer NOT NULL DEFAULT 0,
+  `duration`   integer NOT NULL,          -- length in seconds
+  `title`      varchar(255),
+  `URL`        varchar(1000),
   `channel_id` integer NOT NULL,
   `created_at` timestamp
 );
