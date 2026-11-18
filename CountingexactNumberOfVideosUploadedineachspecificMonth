@@ -1,0 +1,4 @@
+SELECT MONTH(v.created_at) AS month, COUNT(v.video_id) AS video_count
+FROM videos v
+GROUP BY month
+ORDER BY month DESC
