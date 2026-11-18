@@ -1,0 +1,4 @@
+SELECT c.channel_name, AVG(v.duration) AS average_duration
+FROM videos v
+INNER JOIN channels c ON c.channel_id = v.channel_id
+GROUP BY c.channel_name
