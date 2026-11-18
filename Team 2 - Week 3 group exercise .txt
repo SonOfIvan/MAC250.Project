@@ -8,58 +8,60 @@
 // Susan Munywoki
 
 Table subscribed {
-  user_id integer [not null, ref: > user.user_id]
-  channel_id integer [not null, ref: > channel.channel_id]
+  user_id integer [not null, ref: > users.user_id]
+  channel_id integer [not null, ref: > channels.channel_id]
   created_at timestamp
 }
 
-Table user {
+Table users {
   user_id integer [primary key]
   username varchar
   role varchar
   created_at timestamp
 }
-Table channel {
+Table channels {
   channel_id integer [primary key]
-  user_id integer [not null, ref: > user.user_id]
+  user_id integer [not null, ref: > users.user_id]
   channel_name varchar
   description text [note: 'Short description of the channel']
 }
 
-Table post {
+Table posts {
   post_id integer [primary key]
   title varchar
   body text [note: 'Content of the post']
-  channel_id integer [not null, ref: > channel.channel_id]
+  channel_id integer [not null, ref: > channels.channel_id]
   status varchar
   created_at timestamp
 }
-Table video {
+Table videoes {
   video_id integer [primary key]
+  view_count integer [not null, default: 0]
+  duration integer [not null]
   title varchar
   URL varchar
-  channel_id integer  [not null, ref: > channel.channel_id]
+  channel_id integer  [not null, ref: > channels.channel_id]
   status varchar
   created_at timestamp
 }
 
 
-Table video_comment {
+Table video_comments {
   video_comment_id integer [primary key]
   title varchar
   body text [note: 'Content of the post']
-  user_id integer [not null, ref : > user.user_id]
-  video_id integer [ not null,ref : > video.video_id]
+  user_id integer [not null, ref : > users.user_id]
+  video_id integer [ not null,ref : > videoes.video_id]
   status varchar
   created_at timestamp
 }
 
-Table post_comment {
+Table post_comments {
   post_comment_id integer [primary key]
   title varchar
   body text [note: 'Content of the post']
-  user_id integer [not null, ref : > user.user_id]
-  post_id integer [ not null,ref : > post.post_id]
+  user_id integer [not null, ref : > users.user_id]
+  post_id integer [ not null,ref : > posts.post_id]
   status varchar
   created_at timestamp
 }
@@ -67,7 +69,7 @@ Table post_comment {
 
 
 
-Records user(user_id, username, role) {
+Records users(user_id, username, role) {
   0, 'Alice', 'admin'
   1, 'Bob', 'moderator'
   2, 'Candice', 'moderator'
@@ -79,7 +81,7 @@ Records subscribed(user_id, channel_id , created_at) {
   3, 2, '2026-02-28'
 }
 
-Records post(post_id, title, channel_id) {
+Records posts(post_id, title, channel_id) {
   0, 'Welcome to the forum!', 0
   1, 'Guidelines', 1
   2, 'Hello all!', 3
