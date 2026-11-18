@@ -5,6 +5,7 @@
 // Juan Lituma
 // Jennifer Peterson
 // Luka Ivanov
+// Susan Munywoki
 
 Table subscribed {
   user_id integer [not null, ref: > user.user_id]
