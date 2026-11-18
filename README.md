@@ -1,5 +1,10 @@
 # MAC 250 Project — YouTube Clone (Team 2)
 
+![YouTube Clone](https://img.shields.io/badge/YouTube_Clone-Team_2-FF0000?style=for-the-badge&logo=youtube&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-Web_App-000000?style=flat-square&logo=flask&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-3NF_Database-4479A1?style=flat-square&logo=mysql&logoColor=white)
+
 A relational database and full-stack web application modeling core YouTube functionality—including users, creator channels, subscriptions, videos, community posts, and nested comment threads—built for **MAC 250 (Database Systems)**.
 
 ## Team 2 Contributors
